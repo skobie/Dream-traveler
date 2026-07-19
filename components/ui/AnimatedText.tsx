@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 
 interface AnimatedTextProps {
     text: string;
@@ -18,7 +18,7 @@ export function AnimatedText({ text, className = "", gradientClass, delay = 0 }:
         }),
     };
 
-    const child = {
+    const child: Variants = {
         visible: {
             opacity: 1,
             y: 0,

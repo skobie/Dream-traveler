@@ -2,7 +2,7 @@
 
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Calendar, DollarSign, Users, TrendingUp } from "lucide-react";
-import { Trip } from "@/components/features/dashboard/TripSelectionModal";
+import { Trip } from "@/types/trip";
 
 interface TripDetailsPanelProps {
     trip: Trip;

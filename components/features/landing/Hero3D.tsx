@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { UserTypeModal } from "./UserTypeModal";
 import { IntroVideo } from "./IntroVideo";
 import { AuthModal } from "../auth/AuthModal";
-import { User } from "@/types/auth";
+import { User } from "@/types/users";
 
 export function Hero3D() {
     const [isModalOpen, setIsModalOpen] = useState(false);

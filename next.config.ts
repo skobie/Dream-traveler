@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  serverExternalPackages: ["mongoose", "bcryptjs"],
   /* config options here */
   async headers() {
     return [

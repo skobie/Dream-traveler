@@ -85,18 +85,18 @@ export function Hero3D() {
             </div>
 
             {/* Auth Buttons - Top Right */}
-            <div className="absolute top-8 right-8 z-20 flex items-center gap-4">
+            <div className="absolute top-4 right-4 md:top-8 md:right-8 z-20 flex items-center gap-2 md:gap-4">
                 <Button
                     variant="ghost"
                     onClick={() => setIsModalOpen(true)}
-                    className="text-white hover:text-cyan-400 border border-white/20 hover:border-cyan-400/50 backdrop-blur-sm bg-white/5 hover:bg-white/10 transition-all hidden md:flex"
+                    className="text-white hover:text-cyan-400 border border-white/20 hover:border-cyan-400/50 backdrop-blur-sm bg-white/5 hover:bg-white/10 transition-all text-xs px-3 py-1.5 md:text-sm md:px-4 md:py-2"
                 >
                     Sign Up
                 </Button>
                 <Button
                     variant="ghost"
                     onClick={() => setShowAuthModal(true)}
-                    className="text-white hover:text-gold border border-white/20 hover:border-gold/50 backdrop-blur-sm bg-white/5 hover:bg-white/10 transition-all"
+                    className="text-white hover:text-gold border border-white/20 hover:border-gold/50 backdrop-blur-sm bg-white/5 hover:bg-white/10 transition-all text-xs px-3 py-1.5 md:text-sm md:px-4 md:py-2"
                 >
                     Sign In
                 </Button>

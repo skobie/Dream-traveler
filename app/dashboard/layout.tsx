@@ -6,7 +6,7 @@ import { ProfileModal } from "@/components/features/dashboard/ProfileModal";
 import { useState } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { User, Settings, LogOut } from "lucide-react";
+import { User, Settings, LogOut, Menu } from "lucide-react";
 import { useAuthContext } from "@/contexts/AuthProvider";
 
 import { ScrollSequence } from "@/components/ui/ScrollSequence";
@@ -23,6 +23,7 @@ export default function DashboardLayout({
     const { user, logout, updateUser, isLoading } = useAuthContext();
     const [isProfileOpen, setIsProfileOpen] = useState(false);
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const menuRef = useRef<HTMLDivElement>(null);
     const mainRef = useRef<HTMLElement>(null); // Ref for the scrolling container
 
@@ -80,8 +81,8 @@ export default function DashboardLayout({
             />
 
             <div className="flex relative z-10">
-                <Sidebar />
-                <main ref={mainRef} className="flex-1 md:ml-64 p-8 overflow-y-auto h-screen">
+                <Sidebar isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />
+                <main ref={mainRef} className="flex-1 md:ml-64 p-4 md:p-8 overflow-y-auto h-screen">
                     <div className="max-w-6xl mx-auto space-y-8 flex flex-col min-h-full">
 
                         {/* Title Section (Transparent to show background) */}
@@ -101,7 +102,7 @@ export default function DashboardLayout({
                             {isLoading ? (
                                 // Loading skeleton
                                 <>
-                                    <div>
+                                    <div className="flex items-center gap-4">
                                         <div className="h-7 w-48 bg-white/10 rounded animate-pulse mb-2" />
                                         <div className="h-4 w-64 bg-white/5 rounded animate-pulse" />
                                     </div>
@@ -109,9 +110,17 @@ export default function DashboardLayout({
                                 </>
                             ) : (
                                 <>
-                                    <div>
-                                        <h2 className="text-xl font-bold text-white">Welcome back, {userProfile.name}</h2>
-                                        <p className="text-sm text-muted-foreground max-w-md truncate">{userProfile.bio}</p>
+                                    <div className="flex items-center gap-4">
+                                        <button 
+                                            className="md:hidden text-white p-2 hover:bg-white/10 rounded-lg transition-colors"
+                                            onClick={() => setIsMobileMenuOpen(true)}
+                                        >
+                                            <Menu className="w-6 h-6" />
+                                        </button>
+                                        <div>
+                                            <h2 className="text-xl font-bold text-white">Welcome back, {userProfile.name}</h2>
+                                            <p className="text-sm text-muted-foreground max-w-md truncate hidden sm:block">{userProfile.bio}</p>
+                                        </div>
                                     </div>
 
                                     {/* Profile Menu Container */}

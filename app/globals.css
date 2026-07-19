@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+:root {
+  /* Sky Dream Palette */
+  --midnight: #0f172a;
+  /* Slate 950 */
+  --sky-deep: #0369a1;
+  /* Sky 700 */
+  --sky-vibrant: #38bdf8;
+  /* Sky 400 */
+  --cloud: #f0f9ff;
+  /* Sky 50 */
+  --gold: #fde047;
+  /* Bright Yellow/Gold for contrast */
+
+  --background: var(--midnight);
+  --foreground: var(--cloud);
+
+  --primary: var(--sky-vibrant);
+  --primary-foreground: var(--midnight);
+
+  --muted: #1e293b;
+  /* Slate 800 */
+  --muted-foreground: #94a3b8;
+  /* Slate 400 */
+
+  --border: #334155;
+  /* Slate 700 */
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-gold: var(--gold);
+  --color-midnight: var(--midnight);
+  --color-sky-deep: var(--sky-deep);
+  --color-sky-vibrant: var(--sky-vibrant);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: #0f1020;
+  /* Deep Midnight-Violet Blend */
+  background-attachment: fixed;
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Glassmorphism Utilities */
+.glass {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(56, 189, 248, 0.1);
+  /* Sky border */
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(56, 189, 248, 0.05), rgba(15, 23, 42, 0.8));
+  border: 1px solid rgba(56, 189, 248, 0.15);
+  /* Sky border */
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2);
+}
+
+.glass-panel-3d {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, rgba(15, 23, 42, 0.5) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    /* Deep primary shadow */
+    15px 0 40px -10px rgba(0, 0, 0, 0.7),
+    /* Soft ambient glow matching theme */
+    5px 0 20px rgba(56, 189, 248, 0.1),
+    /* Crisp top/left rim light */
+    inset 1px 1px 0 rgba(255, 255, 255, 0.2),
+    /* Soft bottom/right inner shadow */
+    inset -1px -1px 20px rgba(0, 0, 0, 0.5);
+}

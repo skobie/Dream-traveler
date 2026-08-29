@@ -1,15 +1,15 @@
-import { Hero3D } from "@/components/features/landing/Hero3D";
+import { OrganizerDashboard } from "@/components/features/organizer/OrganizerDashboard";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Dream Traveler | The Digital Concierge",
-  description: "Experience the next evolution of luxury travel.",
+  title: "Dream Traveler | Organizer",
+  description: "Plan and organize your group travel effortlessly.",
 };
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-transparent text-foreground">
-      <Hero3D />
+    <main className="min-h-screen bg-[#0A0A0B] text-foreground">
+      <OrganizerDashboard />
     </main>
   );
 }

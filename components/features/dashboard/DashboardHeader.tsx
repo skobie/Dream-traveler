@@ -1,5 +1,5 @@
 import { Search, Bell } from "lucide-react";
-
+import Link from "next/link";
 export function DashboardHeader() {
     return (
         <div className="flex items-center justify-between py-4 mb-8">
@@ -15,6 +15,28 @@ export function DashboardHeader() {
                     />
                 </div>
             </div>
+
+            {/* Navigation Links */}
+            <nav className="flex space-x-4 items-center mr-8">
+                <Link 
+                    href="/" 
+                    className="text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-full transition-colors"
+                >
+                    New Organizer
+                </Link>
+                <Link 
+                    href="/dashboard" 
+                    className="text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-full transition-colors"
+                >
+                    Old Dashboard
+                </Link>
+                <Link 
+                    href="/legacy" 
+                    className="text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 px-3 py-1.5 rounded-full transition-colors"
+                >
+                    Legacy Landing (AI Videos)
+                </Link>
+            </nav>
 
             {/* Profile Actions */}
             <div className="flex items-center gap-4">

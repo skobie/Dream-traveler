@@ -35,13 +35,13 @@ export function GroupDetailsPanel({ onBack, group }: GroupDetailsPanelProps) {
           case "chat":
               return (
                   <div className="h-[600px] w-full relative bg-white/5 rounded-2xl overflow-hidden border border-white/10">
-                      <ChatFeed tripId={group.id} />
+                      <ChatFeed />
                   </div>
               );
           case "addons":
               return <AddOnSelector />;
           case "ideas":
-              return <TripDetailsPanel activeTrip={group} />;
+              return <TripDetailsPanel trip={group} isOpen={true} onClose={() => setActiveFeature(null)} />;
           default:
               return (
                   <div className="flex flex-col items-center justify-center h-64 text-slate-400">
